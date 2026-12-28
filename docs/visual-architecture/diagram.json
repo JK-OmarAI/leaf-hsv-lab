@@ -1,0 +1,164 @@
+{
+  "title": "Leaf HSV Lab",
+  "context": "OPENCV  /  RULE-BASED DEMO",
+  "summary": "Rules run in order. The first match wins. The whole photo contributes to the result, including its background.",
+  "references": {
+    "1": {
+      "title": "Read file",
+      "spans": [
+        {
+          "file": "CV_Project.py",
+          "start": 23,
+          "end": 31
+        }
+      ]
+    },
+    "2": {
+      "title": "Color conversion",
+      "spans": [
+        {
+          "file": "CV_Project.py",
+          "start": 4,
+          "end": 9
+        },
+        {
+          "file": "CV_Project.py",
+          "start": 33,
+          "end": 34
+        }
+      ]
+    },
+    "3": {
+      "title": "Ordered rules",
+      "spans": [
+        {
+          "file": "CV_Project.py",
+          "start": 11,
+          "end": 21
+        }
+      ]
+    },
+    "4": {
+      "title": "Output",
+      "spans": [
+        {
+          "file": "CV_Project.py",
+          "start": 36,
+          "end": 44
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "icon": "image",
+      "label": "Pick a photo",
+      "detail": "Read numbered JPEG",
+      "sources": [
+        "1"
+      ]
+    },
+    {
+      "icon": "sliders",
+      "label": "Convert to HSV",
+      "detail": "Average each channel",
+      "sources": [
+        "2"
+      ]
+    },
+    {
+      "icon": "search",
+      "label": "Check ranges",
+      "detail": "First matching rule",
+      "sources": [
+        "3"
+      ]
+    },
+    {
+      "icon": "chart",
+      "label": "Show result",
+      "detail": "Print and display",
+      "sources": [
+        "4"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "parent": 0,
+      "condition": "Read fails",
+      "icon": "stop",
+      "label": "Print error",
+      "detail": "Exit the script",
+      "sources": [
+        "1"
+      ]
+    },
+    {
+      "parent": 2,
+      "condition": "No rule fits",
+      "icon": "bubble",
+      "label": "Unknown",
+      "detail": "Use fallback label",
+      "sources": [
+        "3"
+      ]
+    },
+    {
+      "parent": 3,
+      "condition": "Key pressed",
+      "icon": "review",
+      "label": "Close window",
+      "detail": "End display",
+      "sources": [
+        "4"
+      ]
+    }
+  ],
+  "routes": [],
+  "architecture": [],
+  "social": {
+    "icon": "leaf",
+    "title": [
+      "How does color",
+      "become a label?"
+    ],
+    "items": [
+      {
+        "icon": "image",
+        "label": "Open a leaf photo",
+        "detail": "The entire image enters the calculation.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "icon": "sliders",
+        "label": "Average three channels",
+        "detail": "Measure hue, saturation and brightness.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "icon": "search",
+        "label": "Test ordered ranges",
+        "detail": "Return a label or mark it unknown.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ]
+  },
+  "revision": "c425b97473ba5af55ca1309dac8f3a1e2a40bdeb",
+  "visibility": "Public"
+}
